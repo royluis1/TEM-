@@ -22,7 +22,7 @@ TEM ayuda a vecinos y vecinas de Justo Daract a usar el celular con más segurid
 - Navegación y formularios accesibles.
 - Registro e inicio de sesión.
 - Recuperación y cambio de contraseña.
-- Perfil personal y selección de grupo.
+- Perfil personal, nombre de usuario, DNI y selección de grupo.
 - Evaluaciones con puntaje y explicaciones.
 - Guardado y descarga de resultados.
 - Eliminación de cuenta.
@@ -54,7 +54,7 @@ También puede utilizarse cualquier servidor web estático.
 
 La conexión con Supabase se configura en `assets/js/config.js`.
 
-Las migraciones de la base de datos están disponibles en `supabase/migracion-2.sql`. La ejecución y administración deben realizarse desde el panel de Supabase por una persona responsable del proyecto.
+Las migraciones de la base de datos están disponibles en `supabase/`. Para esta versión, ejecutar `migracion-4.sql` después de que exista `public.profiles`. La ejecución y administración deben realizarse desde el panel de Supabase por una persona responsable del proyecto.
 
 ## Estructura
 

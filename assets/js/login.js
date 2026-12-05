@@ -12,7 +12,12 @@ function draw(){
       document.getElementById("nf").onsubmit=function(e){var b=lock(e);TEM.updatePassword(document.getElementById("np").value).then(function(){recovery=false;history.replaceState(null,"",location.pathname);location.replace(root+"perfil.html");}).catch(function(err){b.disabled=false;msg(TEM.errText(err),true);});};
       return;
     }
-    if(u){location.replace(root+"perfil.html");return;}
+    if(u){
+      TEM.profile(u).then(function(p){location.replace(root+(TEM.hasCompleteProfile(p)?"perfil.html":"completar-datos.html"));}).catch(function(err){
+        box.innerHTML='<h1>Ingresar</h1><div class="fb no">'+TEM.esc(TEM.errText(err))+'</div>';
+      });
+      return;
+    }
     if(pending){
       box.innerHTML='<h1>✉️ Revisá tu correo</h1><div class="card"><p>Te mandamos un enlace a <b>'+TEM.esc(pending)+'</b>. Abrilo para confirmar tu cuenta y después ingresá.</p><p class="meta">Si no lo ves, mirá en Spam.</p><div id="msg" aria-live="polite"></div><div class="actions" style="margin:0"><button class="btn" type="button" id="rs">Reenviar correo</button><button class="btn alt" type="button" id="back">Ya confirmé, ingresar</button></div></div>';
       document.getElementById("rs").onclick=function(){TEM.resend(pending).then(function(){msg("Listo, te lo enviamos de nuevo.");}).catch(function(e){msg(TEM.errText(e),true);});};
@@ -43,7 +48,10 @@ function draw(){
         var p=up?TEM.signUp(val("lu"),email,pw,val("lg")):TEM.signIn(email,pw);
         p.then(function(d){
           if(up&&!(d&&d.session)){pending=email;draw();return;}
-          TEM.nav();location.replace(root+"perfil.html");
+          return TEM.profile(d.user).then(function(profile){
+            TEM.nav();
+            location.replace(root+(TEM.hasCompleteProfile(profile)?"perfil.html":"completar-datos.html"));
+          });
         }).catch(function(err){b.disabled=false;msg(TEM.errText(err),true);});
       };
     });

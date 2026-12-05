@@ -38,3 +38,7 @@ const { data, error } = await supabase.rpc('panel_docente');
   `alumno_id, nombre, grupo, nivel, puntaje, total, detalle, fecha`
 - **No incluye correos.** Y solo funciona si quien pide es docente: la verificación se hace en la base de datos, no en el navegador.
 - Para agrupar por alumno usar `alumno_id`.
+
+## 3. Datos de identificación del perfil
+
+El perfil guarda `username` y `dni`. El DNI se almacena como texto para conservar ceros iniciales, debe tener 7 u 8 dígitos y es único. La persona completa estos datos después de confirmar su correo; el sitio bloquea el resto de las secciones hasta que ambos estén guardados. La migración está en `supabase/migracion-4.sql`.

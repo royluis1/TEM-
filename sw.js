@@ -1,9 +1,10 @@
-const CACHE_NAME = 'tem-cache-v4';
+const CACHE_NAME = 'tem-cache-v5';
 
 const ASSETS = [
   './',
   './index.html',
   './ingresar.html',
+  './completar-datos.html',
   './perfil.html',
   './privacidad.html',
   './manifest.json',
@@ -19,6 +20,7 @@ const ASSETS = [
   './assets/js/app.js',
   './assets/js/config.js',
   './assets/js/login.js',
+  './assets/js/completar-datos.js',
   './assets/js/menu.js',
   './assets/js/perfil.js',
   './assets/js/store.js',

@@ -15,6 +15,15 @@ if ("serviceWorker" in navigator) {
 
 (function(){
 var nav=document.getElementById("site-nav"),burger=document.getElementById("burger");
+var completionUrl=new URL("../../completar-datos.html",document.currentScript.src);
+if(location.pathname!==completionUrl.pathname&&!TEM.recovery){
+  TEM.getUser().then(function(u){
+    if(!u)return;
+    return TEM.profile(u).then(function(p){
+      if(!TEM.hasCompleteProfile(p))location.replace(completionUrl.href);
+    });
+  }).catch(function(){location.replace(completionUrl.href);});
+}
 TEM.nav=function(){TEM.getUser().then(function(u){var l=document.getElementById("login-link");if(!l)return;l.textContent=u?"👤 "+TEM.abbr(u.name):"Ingresar";l.setAttribute("href",l.getAttribute("href").replace(/(ingresar|perfil)\.html$/,u?"perfil.html":"ingresar.html"));});};
 TEM.nav();
 if(!nav)return;

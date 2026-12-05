@@ -19,6 +19,7 @@ S.errText=function(e){var m=String(e&&e.message||e);
   if(/not confirmed/i.test(m))return "Falta confirmar tu correo. Revisá tu bandeja de entrada.";
   if(/only request this after/i.test(m))return "Esperá un minuto antes de pedir otro enlace.";
   if(/rate limit|too many/i.test(m))return "Esperá unos minutos antes de volver a intentar.";
+  if(/DNI_ALREADY_REGISTERED/.test(m))return "Este DNI ya está registrado.";
   return "No se pudo completar. Probá de nuevo.";};
 /* sesión */
 S.getUser=function(){
@@ -71,7 +72,15 @@ S.mineHtml=function(rows){
 
 /* grupos y perfil */
 S.groups=function(){if(!sb)return Promise.resolve([]);return sb.from("grupos").select("id,nombre").order("nombre").then(function(r){return r.data||[];});};
-S.profile=function(u){if(!sb)return Promise.resolve(null);return sb.from("profiles").select("full_name,grupo_id").eq("id",u.id).maybeSingle().then(function(r){return r.data;});};
+S.profile=function(u){if(!sb)return Promise.resolve(null);return sb.from("profiles").select("full_name,grupo_id,username,dni").eq("id",u.id).maybeSingle().then(function(r){ck(r);return r.data;});};
+S.hasCompleteProfile=function(p){return !!(p&&String(p.username||"").trim()&&/^[0-9]{7,8}$/.test(String(p.dni||"")));};
+S.completeProfile=function(u,username,dni){
+  if(!sb)return nob();
+  return sb.from("profiles").update({username:username,dni:dni}).eq("id",u.id).select("id").single().then(function(r){
+    if(r.error&&r.error.code==="23505")throw new Error("DNI_ALREADY_REGISTERED");
+    return ck(r);
+  });
+};
 S.updateProfile=function(u,name,grupoId){
   if(!sb)return nob();
   return sb.from("profiles").update({full_name:name,grupo_id:grupoId?Number(grupoId):null}).eq("id",u.id).then(ck).then(function(){return sb.auth.updateUser({data:{full_name:name}});}).then(ck);
