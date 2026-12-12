@@ -63,7 +63,8 @@ S.mineHtml=function(rows){
       clase=ok?"aprobado":"rendido";
       textoPuntaje="Mejor puntaje: "+mejor.puntaje+"/"+mejor.total;
     }
-    return '<li class="progreso-item"><div><b>'+S.esc(S.LEVELS[k])+'</b><span class="meta">'+textoPuntaje+'</span></div><span class="badge badge-'+clase+'">'+estado+'</span></li>';
+    var certificate=clase==="aprobado"?'<button class="btn alt cert-download" type="button" data-certificate="'+S.esc(k)+'">Descargar certificado</button>':'';
+    return '<li class="progreso-item"><div><b>'+S.esc(S.LEVELS[k])+'</b><span class="meta">'+textoPuntaje+'</span></div><div class="progreso-accion"><span class="badge badge-'+clase+'">'+estado+'</span>'+certificate+'</div></li>';
   }).join("")+'</ul>';
 };
 
