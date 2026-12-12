@@ -20,7 +20,7 @@ var tableHtml=TEM.tableHtml;
   var ids=raw.map(function(q,n){return Array.isArray(q)?k+":"+(n+1):String(q.id);});
   var Q=raw.map(function(q){return Array.isArray(q)?q:[q.t,q.c,q.e,q.o];});
 
-function shuffle(n){
+  function shuffle(n){
     var a=[];
     for(var j=0;j<n;j++)a.push(j);
     for(var idx=a.length-1;idx>0;idx--){
@@ -31,7 +31,7 @@ function shuffle(n){
     }
     return a;
   }
-  
+
   function render(){
     done=false;var q=Q[i];
     var opts=q[3]?shuffle(q[3].length).map(function(o){return [o,q[3][o]];}):[[1,"Es estafa"],[0,"No es estafa"]];
@@ -44,6 +44,7 @@ function shuffle(n){
       '</div><div id="fb" aria-live="polite"></div><p><button type="button" class="btn" id="nx" hidden></button></p>';
     document.getElementById("bar").style.transform="scaleX("+(i/Q.length)+")";
   }
+
   function finish(){
     var head='<p class="meta">Tu resultado</p><p class="score-big">'+score+'<span>/'+Q.length+'</span></p>';
     TEM.getUser().then(function(u){
@@ -52,6 +53,20 @@ function shuffle(n){
       box.innerHTML=head+card+'<p><button type="button" class="btn alt" id="again">Volver a intentarlo</button></p>';
     });
   }
+
+  function init(){
+    box.innerHTML='<p class="meta">Verificando sesión…</p>';
+    TEM.getUser().then(function(u){
+      if(!u){
+        box.innerHTML='<div class="card"><h3>Ingresá para rendir la evaluación</h3><p>Podés leer todo el contenido del curso sin cuenta, pero para hacer la evaluación y guardar tu progreso necesitás iniciar sesión.</p><div class="actions" style="margin-bottom:0"><a class="btn" href="'+root+'ingresar.html">Ingresar o crear cuenta</a></div></div>';
+        return;
+      }
+      render();
+    }).catch(function(){
+      box.innerHTML='<div class="card"><h3>Ingresá para rendir la evaluación</h3><p>No pudimos verificar tu sesión. Iniciá sesión para poder rendir y guardar tu progreso.</p><div class="actions" style="margin-bottom:0"><a class="btn" href="'+root+'ingresar.html">Ingresar o crear cuenta</a></div></div>';
+    });
+  }
+
   box.addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
     /* ====== AUDIO: reproducir / pausar el audio de la pregunta actual ====== */
@@ -79,6 +94,6 @@ function shuffle(n){
       });
     }
   });
-  render();
+  init();
 })();
 })();

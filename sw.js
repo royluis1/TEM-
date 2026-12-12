@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tem-cache-v5';
+const CACHE_NAME = 'tem-cache-v6';
 
 const ASSETS = [
   './',
